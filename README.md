@@ -1,4 +1,4 @@
-# <img src='overheard.png' width='50' height='50' style='vertical-align:bottom'/> ovos-audio-transformer-plugin-overheard-manners
+# <img src='overheard.png' card_color='#E07B39' width='50' height='50' style='vertical-align:bottom'/> ovos-audio-transformer-plugin-overheard-manners
 
 An [OpenVoiceOS](https://openvoiceos.org) audio transformer that gives the
 assistant good manners about what it **overhears**: someone in the room says
