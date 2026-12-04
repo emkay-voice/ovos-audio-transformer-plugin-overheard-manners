@@ -39,6 +39,7 @@ build = ["phonemizer==3.4.0", "espeakng-loader==0.2.4"]
 Homepage = "https://github.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners"
 Issues = "https://github.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners/main/overheard.png"
 
 [project.entry-points."opm.transformer.audio"]
 ovos-audio-transformer-plugin-overheard-manners = "ovos_audio_transformer_plugin_overheard_manners:OverheardMannersPlugin"
