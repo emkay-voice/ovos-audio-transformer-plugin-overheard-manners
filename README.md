@@ -1,4 +1,4 @@
-# <img src='overheard.png' card_color='#E07B39' width='50' height='50' style='vertical-align:bottom'/> ovos-audio-transformer-plugin-overheard-manners
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners/main/overheard.png' card_color='#E07B39' width='50' height='50' style='vertical-align:bottom'/> ovos-audio-transformer-plugin-overheard-manners
 
 An [OpenVoiceOS](https://openvoiceos.org) audio transformer that gives the
 assistant good manners about what it **overhears**: someone in the room says
@@ -46,7 +46,7 @@ transformers. This one listens in two stages:
 The first stage alone gives far too many false hits to comment on; the second
 removes them. In tests on 23 hours of ordinary speech it made 0 false comments
 in English and German and 1 in Danish (STT heard "frugtjuicer" as a swear
-word). The numbers and how to rerun them are in [evaluation/](evaluation/).
+word). The numbers and how to rerun them are in [evaluation/](https://github.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners/blob/main/evaluation/).
 
 It is quiet while the device itself speaks, while music or a story plays, and
 it can be paused on the bus.
@@ -125,7 +125,7 @@ languages this plugin carries a short list (`locale/<lang>/foul_words.voc`),
 meant to move into good manners. The lists for Catalan, Basque, Galician and
 Portuguese need a native speaker's review.
 
-The phrases live in [`scripts/phrases.json`](scripts/phrases.json).
+The phrases live in [`scripts/phrases.json`](https://github.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners/blob/main/scripts/phrases.json).
 `scripts/build_phrases.py` turns them into the model's phones (eSpeak NG, at
 build time only) and `scripts/heard_phones.py` adds the phones the model itself
 hears when Piper voices say them, which helps a lot for Danish. CI checks that
