@@ -139,6 +139,10 @@ ovos-dinkum-listener does. It does not feed audio transformers yet; that is
 waits for it there. Emkay's speech to text is on the device by default, so its
 listener hands it over (`use_stt`) and the plugin costs no extra model.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Plugins & Voices](https://github.com/orgs/emkay-voice/discussions/categories/plugins-voices) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-audio-transformer-plugin-overheard-manners/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
