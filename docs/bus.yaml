@@ -1,0 +1,27 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.overheard_manners.heard:
+    when: 'emitted with {"kind": "foul" | "slur"} when it comments'
+    data: '{kind}'
+  ovos.overheard_manners.status.response:
+    when: answers ovos.overheard_manners.status
+  speak:
+    when: says a line
+    data: '{lang, utterance}'
+listens:
+  ovos.common_play.player.state:
+    does: follows whether the media player is playing
+  ovos.overheard_manners.disable:
+    does: pause and resume (for example at night)
+  ovos.overheard_manners.enable:
+    does: starts listening to the room for swearing
+  ovos.overheard_manners.reload:
+    does: 'new settings: {"config": the plugin''s section}'
+  ovos.overheard_manners.status:
+    does: answers with whether it listens, its state, language and STT
+  recognizer_loop:audio_output_end:
+    does: knows Emkay finished speaking
+  recognizer_loop:audio_output_start:
+    does: knows Emkay started speaking
