@@ -31,6 +31,7 @@ from typing import Optional
 
 import numpy as np
 from ovos_bus_client.message import Message
+from ovos_bus_names import on_both
 from ovos_plugin_manager.templates.transformers import AudioTransformer
 from ovos_utils.log import LOG
 
@@ -118,8 +119,9 @@ class OverheardMannersPlugin(AudioTransformer):
         self.bus.on("ovos.overheard_manners.disable", self._on_disable)
         self.bus.on("ovos.overheard_manners.status", self._on_status)
         self.bus.on("ovos.overheard_manners.reload", self._on_reload)
-        self.bus.on("recognizer_loop:audio_output_start", self._on_speaking)
-        self.bus.on("recognizer_loop:audio_output_end", self._on_done_speaking)
+        # the old names and the ovos.* ones (ovos-bus-names), once
+        on_both(self.bus, "recognizer_loop:audio_output_start", self._on_speaking)
+        on_both(self.bus, "recognizer_loop:audio_output_end", self._on_done_speaking)
         self.bus.on("ovos.common_play.player.state", self._on_player_state)
         if self.enabled:            # the transformer service binds but never calls initialize()
             self._start()
