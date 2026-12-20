@@ -81,12 +81,16 @@ def test_cooldown(plugin):
     assert len(plugin.said) == 1
 
 
-def test_quiet_while_the_device_speaks(plugin):
-    plugin.bus.emit(om.Message("recognizer_loop:audio_output_start"))
+@pytest.mark.parametrize("start,end", [
+    ("recognizer_loop:audio_output_start", "recognizer_loop:audio_output_end"),
+    ("ovos.audio.output.started", "ovos.audio.output.ended"),
+])
+def test_quiet_while_the_device_speaks(plugin, start, end):
+    plugin.bus.emit(om.Message(start))
     plugin.on_audio(HIT)
     time.sleep(0.2)
     assert FakeSTT.calls == []
-    plugin.bus.emit(om.Message("recognizer_loop:audio_output_end"))
+    plugin.bus.emit(om.Message(end))
     plugin.on_audio(HIT)
     assert wait_for(lambda: plugin.said)
 

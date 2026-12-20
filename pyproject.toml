@@ -22,6 +22,7 @@ dependencies = [
     "ovos-plugin-manager>=2.0.0",
     "ovos-utils>=0.8.0",
     "ovos-bus-client>=1.0.0",
+    "ovos-bus-names>=0.1.0a1",
     "ovos-config>=0.0.12",
     "numpy",
     # stage 1: WakePhoneHuBERT zero-shot spotting (the model is fetched on first use)
