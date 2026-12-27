@@ -69,17 +69,6 @@ Name it in `mycroft.conf` (that is the opt-in):
 }
 ```
 
-| key | default | |
-|---|---|---|
-| `stt` | the listener's STT, if it is a known local one | a local STT plugin and its config; naming one here is your statement that it runs on the device |
-| `lang` | the device's `lang` | the room's language |
-| `cooldown_sec` | `600` | least time between two comments |
-| `sensitivity_offset` | `0.07` | first-ear threshold offset, higher is stricter (fewer STT runs, fewer catches) |
-| `confirm_blocks` | `2` | windows in a row a phrase must hold |
-| `inline` | on only in Pyodide | run both stages as the audio arrives, without a thread of its own (for Pythons that have none, as in [Emkay](https://github.com/emkay-voice/emkay)) |
-| `quiet_db` | `-50` inline, else off | inline, the first ear rests while the room is quieter than this (dBFS) |
-| `enabled` | `true` | start listening right away; `"active": false` turns the plugin off entirely |
-
 On the bus:
 
 | message | |
@@ -104,6 +93,41 @@ for a second model it does not need:
 - **Otherwise the model is loaded on the first hit**, the first time something
   in the room sounds like swearing. A quiet house never loads it, and the first
   comment just comes a few seconds later.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `audio_transformers` → `ovos-audio-transformer-plugin-overheard-manners`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `stt` | not set | A local STT plugin and its config; naming one here is your statement that it runs on the device. Not set: the listener's, if it is a known local one |
+| `lang` | not set | The room's language. Not set: the device's |
+| `cooldown_sec` | `600` | Least time between two comments |
+| `sensitivity_offset` | `0.07` | First-ear threshold offset, higher is stricter (fewer STT runs, fewer catches) |
+| `confirm_blocks` | `2` | Windows in a row a phrase must hold |
+| `inline` | not set | Run both stages as the audio arrives, without a thread of its own. Not set: only in Pyodide, which has none (as in [Emkay](https://github.com/emkay-voice/emkay)) |
+| `quiet_db` | not set | Inline, the first ear rests while the room is quieter than this (dBFS). Not set: `-50` inline, else off |
+| `enabled` | `true` | Start listening right away |
+| `active` | `true` | `false` turns the plugin off, without taking its settings away |
+
+For example, an hour between two comments, and a model of its own:
+
+```json
+{
+  "audio_transformers": {
+    "ovos-audio-transformer-plugin-overheard-manners": {
+      "cooldown_sec": 3600,
+      "stt": {
+        "module": "ovos-stt-plugin-fasterwhisper",
+        "model": "small"
+      }
+    }
+  }
+}
+```
+
+If `mycroft.conf` already has a `audio_transformers` part, put the plugin's part inside it. Restart
+OpenVoiceOS afterwards.
 
 ## In the control panel
 
